@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pooja Gnanavel's portfolio analysis of registered property crime across Tamil Nadu police jurisdictions in 2023.">
+<meta name="theme-color" content="#252321">
+<title>Tamil Nadu Crime Casebook · Pooja Gnanavel</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#evidence">Skip to analysis</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="wordmark" href="#"><span lang="ta">தமிழ்நாடு</span><span>Tamil Nadu Crime Casebook</span></a>
+  <nav aria-label="Project"><a href="#evidence">Analysis</a><a href="#sources">Method &amp; sources</a></nav>
+</div></header>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">DATA ANALYTICS PORTFOLIO <span>·</span> POOJA GNANAVEL</p>
+      <h1>Mathematical<br>Crime Pattern<br><em>Analysis</em></h1>
+      <p class="lead">A study of registered property crime in Tamil Nadu. What changes when we account for the size of each police jurisdiction?</p>
+      <a class="primary" href="#evidence">Read the analysis</a>
+    </div>
+    <aside class="case-cover" aria-label="Dataset overview">
+      <canvas id="print" width="650" height="510" aria-hidden="true"></canvas>
+      <div class="cover-meta"><span>TAMIL NADU, INDIA</span><span>2023</span></div>
+      <div class="cover-number"><strong id="heroTotal">17,788</strong><span>REGISTERED THEFT CASES STATEWIDE</span></div>
+      <p class="cover-source">Tamil Nadu Police · Crime Review, Table 1.7</p>
+    </aside>
+  </div>
+</section>
+<section class="wrap evidence" id="evidence">
+  <p class="kicker">THE FINDING</p>
+  <div class="feature">
+    <div>
+      <h2>Chennai leads by count. Tambaram leads by rate.</h2>
+      <p>Chennai registered <strong>3,333 theft cases</strong>, over twice Tambaram’s 1,550. After accounting for population, Tambaram’s reported rate was <strong>194 cases per lakh</strong>, about 3.5 times Chennai’s rate of 55.</p>
+      <p class="aside-note">Avadi and Tambaram are listed as separate police jurisdictions in the source report.</p>
+    </div>
+    <figure class="rank-figure">
+      <figcaption>How the theft ranking changes</figcaption>
+      <p class="figure-note">Ranks among the 46 geographic police jurisdictions</p>
+      <div class="rank-graphic">
+        <div><span class="chart-label">BY CASE COUNT</span><ol id="countLeaders"></ol></div>
+        <canvas id="rankLines" aria-hidden="true"></canvas>
+        <div><span class="chart-label">PER LAKH RESIDENTS</span><ol id="rateLeaders"></ol></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="desk" id="explore">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="kicker">THE DATA</p><h2>Compare jurisdictions</h2></div><a class="secondary" href="tamil-nadu-2023.csv" download>Download source extract</a></div>
+    <p class="desk-intro">Choose an offence and switch between case counts and population-adjusted rates to see who moves up or down the ranking.</p>
+    <div class="filters">
+      <label>Offence<select id="offence"><option value="theft">Theft</option><option value="vehicle">Motor vehicle theft</option><option value="burglary">Burglary</option><option value="robbery">Robbery</option></select></label>
+      <label>Police jurisdictions<select id="scope"><option value="all">All geographic jurisdictions</option><option value="chennai">Chennai, Avadi &amp; Tambaram</option><option value="city">All city commissionerates</option><option value="district">District police jurisdictions</option></select></label>
+      <fieldset><legend>Rank by</legend><div class="switch"><label><input type="radio" name="measure" value="count" checked><span>Case count</span></label><label><input type="radio" name="measure" value="rate"><span>Per lakh</span></label></div></fieldset>
+    </div>
+    <div class="workspace-grid">
+      <article class="ledger">
+        <div class="ledger-top"><div><h3 id="rankingTitle">Theft ranking</h3><p id="rankingNote"></p></div><span class="chart-label" id="unitLabel">CASES</span></div>
+        <ol id="ranking" class="ranking"></ol>
+        <button id="showAll" type="button" class="text-button" aria-expanded="false">Show all jurisdictions</button>
+      </article>
+      <article class="profile">
+        <h3>Jurisdiction profile</h3>
+        <label for="jurisdiction" class="sr-only">Select a jurisdiction for details</label>
+        <select id="jurisdiction"></select>
+        <p class="profile-current" id="profileCurrent" aria-live="polite"></p>
+        <dl id="profileMetrics" class="profile-metrics"></dl>
+        <h4>What sits inside the totals?</h4>
+        <div id="composition"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap methods" id="sources">
+  <p class="kicker">METHODOLOGY</p><h2>Read the figures in context</h2>
+  <div class="methods-grid">
+    <article><h3>Case count and rate</h3><p>Counts measure registered cases. The dashboard uses the police report’s published rate per 1 lakh (100,000) residents. Rank changes use competition ranking, so equal published rates share a position.</p><code>Rate = cases ÷ population × 100,000</code></article>
+    <article><h3>Compare with the state</h3><p>The profile divides a jurisdiction’s published rate by the statewide rate for the same offence. Vehicle theft is part of theft. Night burglary is part of burglary. The profile shows their shares as percentages.</p><code>Rate ratio = local rate ÷ statewide rate</code></article>
+    <article><h3>Coverage and limits</h3><p>The study covers selected offences registered in 2023. Police boundaries and reporting practices affect comparisons. These figures describe recorded cases and have limited value for judging personal safety. Four railway and other non-geographic rows are in the CSV and statewide totals. The explorer covers 46 geographic rows.</p></article>
+  </div>
+  <div class="source">
+    <span class="chart-label">SOURCE</span>
+    <p>Tamil Nadu Police, <cite>Crime Review 2023</cite>, Table 1.7, report pages 44–46. The four case series and night burglary were checked against the report’s statewide totals. The CSV preserves police jurisdiction labels from the report.</p>
+    <a href="https://data.opencity.in/dataset/178dac25-3381-4fd3-8793-66b77ffd549a/resource/af64a5fb-296c-4729-b591-846757d2be8a/download/tn_cr_statistics_2023.pdf" target="_blank" rel="noopener">Read the source tables</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><strong>Tamil Nadu Crime Casebook</strong><span>Pooja Gnanavel · Portfolio project</span></div></footer>
+</body>
+</html>
